@@ -1,0 +1,25 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build AirDevice",
+            "type": "shell",
+            "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j8",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"],
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "Train Model",
+            "type": "shell",
+            "command": "python3 Source/train.py",
+            "options": { "cwd": "${workspaceFolder}" }
+        },
+        {
+            "label": "Test Model",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/Test_Model",
+            "dependsOn": "Build AirDevice"
+        }
+    ]
+}

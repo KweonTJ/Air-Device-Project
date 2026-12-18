@@ -1,0 +1,29 @@
+{
+    "camera": {
+        "index": 0,
+        "width": 640,
+        "height": 480,
+        "fps": 30,
+        "mirror": 1
+    },
+    "model": {
+        "path": "Model/gesture_cnn.pt",
+        "input_size": 96,
+        "use_cuda": 0
+    },
+    "recognition": {
+        "confidence_threshold": 0.45,
+        "stable_frames": 4,
+        "roi": [0.45, 0.08, 0.50, 0.84],
+        "min_hand_area": 0.03,
+        "skin_ycrcb_lower": [0, 133, 77],
+        "skin_ycrcb_upper": [255, 180, 127],
+        "roi_fallback": 1
+    },
+    "control": {
+        "smoothing": 0.35,
+        "active_margin": 0.12,
+        "mode_switch_frames": 12,
+        "keyboard_idle_timeout_sec": 60
+    }
+}
